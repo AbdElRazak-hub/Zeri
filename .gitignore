@@ -1,0 +1,5 @@
+audio/*.mp3
+audio/index.json
+keys.json
+_site/
+__pycache__/
