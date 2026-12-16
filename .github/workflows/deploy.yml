@@ -33,7 +33,7 @@ jobs:
       - name: Préparer le site
         run: |
           mkdir -p _site
-          cp -r index.html app.js lesson1.js sw.js manifest.webmanifest icon.svg icon-*.png silence.mp3 audio _site/
+          cp -r index.html questionnaire.html app.js lesson1.js sw.js manifest.webmanifest icon.svg icon-*.png silence.mp3 audio _site/
       - uses: actions/upload-pages-artifact@v3
         with: { path: _site }
   deploy:

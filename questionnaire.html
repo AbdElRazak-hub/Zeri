@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Zëri · Questionnaire du porteur de l'idée</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Questionnaire pour imaginer l'application Zëri : apprendre l'albanais depuis le français.">
+<meta property="og:title" content="Zëri · votre questionnaire">
+<meta property="og:description" content="Aidez-nous à construire la meilleure application pour apprendre l'albanais. Vos réponses sont enregistrées au fur et à mesure.">
+<meta name="theme-color" content="#f3ebdd">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#f3ebdd;--card:#fbf6ec;--line:#e2d6c1;--ink:#141c2b;--soft:#5d5a55;--red:#b81d24;--redsoft:#f3d9cf;--ok:#2f7d4f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+h1,h2,.serif{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.08;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header .in{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
+.logo{font-family:"DM Serif Display",Georgia,serif;font-size:26px;margin-right:auto;text-decoration:none;color:inherit}
+.logo i{color:var(--red);font-style:normal}
+#menuBtn{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px;min-height:40px}
+.bar{height:4px;background:var(--line)}.bar>div{height:100%;background:var(--red);width:0;transition:width .3s}
+main{max-width:860px;margin:0 auto;padding:24px 16px 120px}
+.kicker{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--red);font-weight:700;margin-bottom:8px}
+h1{font-size:clamp(34px,7vw,54px);margin-bottom:14px}
+h2{font-size:clamp(30px,6vw,42px);margin-bottom:8px}
+.lead{color:var(--soft);font-size:17px;max-width:62ch;margin:0 0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin:14px 0}
+.q{margin:0}.q legend,.q label.ql{display:block;font-weight:600;font-size:17px;margin-bottom:10px;padding:0}
+.q .num{color:var(--red);font-family:"DM Serif Display",Georgia,serif;font-size:19px;margin-right:6px}
+fieldset{border:0;margin:14px 0;min-inline-size:0}fieldset.card{padding:20px}.q legend{float:left;width:100%}.q legend+*{clear:both}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opt span{display:block;border:1.5px solid var(--line);background:#fff8;border-radius:12px;padding:9px 13px;font-size:15px;line-height:1.3;transition:.15s}
+.opt input:checked+span{border-color:var(--red);background:var(--redsoft);color:#7c1117;font-weight:600}
+.opt input:focus-visible+span{outline:3px solid var(--red);outline-offset:2px}
+.opt.radio span{border-radius:999px}
+input[type=text],textarea{width:100%;font:inherit;color:inherit;background:#fffdf8;border:1.5px solid var(--line);border-radius:12px;padding:11px 13px}
+input[type=text]:focus,textarea:focus{border-color:var(--red);outline:none}
+textarea{min-height:96px;resize:vertical}
+.other{margin-top:10px;font-size:15px}
+.scale{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.scale .opts{flex-wrap:nowrap}
+.scale .opt span{width:46px;text-align:center;padding:9px 0;border-radius:999px}
+.scale small{color:var(--soft);font-size:13px;max-width:12ch;line-height:1.2}
+.nav{display:flex;gap:10px;justify-content:space-between;margin-top:22px}
+.btn{border:0;border-radius:14px;padding:13px 20px;font-weight:700;min-height:48px;background:var(--ink);color:var(--bg);box-shadow:0 4px 0 #000}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #000}
+.btn.red{background:var(--red);color:#fff;box-shadow:0 4px 0 #7c1117}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
+.saved{font-size:13px;color:var(--ok);text-align:center;margin-top:14px;min-height:20px}
+#menu{position:fixed;inset:0;z-index:10;background:#141c2b66;display:none}
+#menu.open{display:block}
+#menu .panel{position:absolute;right:0;top:0;bottom:0;width:min(380px,92vw);background:var(--bg);overflow:auto;padding:18px;box-shadow:-8px 0 30px #0003}
+#menu ol{list-style:none;padding:0;margin:12px 0 0}
+#menu li button{width:100%;text-align:left;display:flex;gap:10px;align-items:center;border:0;background:none;padding:10px 8px;border-radius:10px;font-size:15px}
+#menu li button:hover,#menu li button.cur{background:var(--card)}
+#menu .cnt{margin-left:auto;font-size:12px;color:var(--soft);white-space:nowrap}
+#menu .done .cnt{color:var(--ok);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.grid .btn{width:100%}
+.note{font-size:14px;color:var(--soft)}
+.pill{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px;margin:0 6px 6px 0}
+.stitch{height:10px;margin:18px 0;background:repeating-linear-gradient(90deg,var(--red) 0 10px,transparent 10px 16px);opacity:.5;mask:linear-gradient(#000 0 0) center/100% 2px no-repeat;-webkit-mask:linear-gradient(#000 0 0) center/100% 2px no-repeat}
+@media print{header,.nav,#menu,.noprint{display:none!important}body{background:#fff}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="in"><a class="logo" href="#" id="home">Zëri<i>.</i></a><span id="pct" class="note"></span><button id="menuBtn" aria-controls="menu">Sommaire</button></div><div class="bar"><div id="bar"></div></div></header>
+<main id="main"></main>
+<div id="menu" aria-hidden="true"><div class="panel" role="dialog" aria-label="Sommaire"><div style="display:flex;align-items:center"><h2 style="font-size:28px;margin:0;flex:1">Sommaire</h2><button class="btn ghost" id="closeMenu" style="min-height:40px;padding:6px 14px">Fermer</button></div><ol id="toc"></ol></div></div>
+<script type="text/plain" id="questions">
+## Vous | Pour savoir qui répond et comment vous recontacter. Toutes les questions sont facultatives : sautez ce qui ne vous parle pas, répondez « je ne sais pas » si besoin, c'est déjà une information utile.
+t: Votre prénom et nom
+t: Comment vous joindre (e-mail, téléphone, Instagram…) ?
+r: Quel est votre lien avec l'albanais ? | Langue maternelle;Langue de mes parents, je la comprends un peu;Langue de mes parents, je ne la parle pas;Je l'apprends;Conjoint(e) ou belle-famille albanophone;Aucun lien personnel
+r: Votre niveau d'albanais aujourd'hui | Aucun;Débutant;Je comprends mais je parle peu;Courant à l'oral;Courant à l'oral et à l'écrit;Langue maternelle
+t: D'où venez-vous, vous ou votre famille (Albanie, Kosovo, Macédoine du Nord, Monténégro, Presheva, Arbëresh d'Italie…) ?
+c: Quelles langues parlez-vous couramment ? | Français;Albanais;Anglais;Italien;Allemand;Serbe/croate/bosnien;Macédonien;Grec;Turc
+t: Votre métier ou vos compétences (enseignant, développeur, designer, marketing, traduction, audiovisuel…)
+r: Quel rôle souhaitez-vous avoir dans le projet ? | Fondateur·rice, je décide de tout;Co-fondateur·rice avec d'autres;Je donne l'idée et je conseille;Je fournis le contenu (cours, voix);Je m'occupe de la communication;Je ne sais pas encore
+l: Combien de temps pouvez-vous consacrer au projet chaque semaine ?
+
+## L'origine de l'idée | Pour comprendre d'où vient le projet et ce qui le rend unique.
+l: Racontez comment l'idée vous est venue. Y a-t-il eu un déclic, une histoire personnelle ?
+l: En une phrase, que fait l'application ?
+l: Pourquoi vous, pourquoi maintenant ?
+l: Quel est le rêve à 5 ans ? À quoi ressemble l'application si tout se passe parfaitement ?
+l: Qu'est-ce qui, pour vous, serait un échec ?
+r: L'objectif principal du projet est plutôt | Une entreprise rentable;Un projet culturel / associatif pour la diaspora;Un projet personnel ou familial;Un mélange des trois
+s: À quel point le projet doit-il transmettre la culture, au-delà de la langue ? | Juste la langue;La culture est au cœur
+l: Quelles valeurs l'application doit-elle incarner (fierté, transmission, humour, rigueur, chaleur, modernité…) ?
+l: Y a-t-il des choses que l'application ne doit SURTOUT PAS être ou faire ?
+r: Le nom « Zëri » (la voix) est un nom de travail. Vous convient-il ? | Oui, on le garde;Plutôt oui;Je préfère un autre nom;Je ne sais pas
+t: Si vous avez d'autres idées de nom, notez-les
+
+## Le problème et la concurrence | Ce qui manque aujourd'hui pour apprendre l'albanais depuis le français.
+l: Quel problème précis l'application résout-elle ?
+c: Quelles solutions avez-vous déjà essayées ou connaissez-vous ? | Duolingo (albanais depuis l'anglais);Pimsleur (albanais depuis l'anglais);Mondly;Ling;Drops;Memrise;Babbel;Glossika;Manuels (Assimil, Discovering Albanian…);Cours en ligne / professeur particulier;Cours en association ou à l'école albanaise;YouTube / TikTok / Instagram;Aucune
+l: Qu'est-ce qui vous plaît dans ces solutions ?
+l: Qu'est-ce qui vous frustre ou manque dans ces solutions ?
+s: Importance du fait que les cours partent du français (et non de l'anglais) | Secondaire;Essentiel
+l: Qu'est-ce qui rendra notre application différente et meilleure ? Quel est l'argument numéro 1 ?
+l: Connaissez-vous des projets similaires en préparation, ou des applications pour d'autres langues de diaspora qui vous inspirent ?
+
+## Le public | Qui va utiliser l'application, et pourquoi.
+c: Pour qui est l'application ? | Enfants de la diaspora qui ne parlent pas la langue;Adultes de la diaspora qui veulent renouer;Français(es) en couple avec un·e Albanais·e;Belles-familles, futurs mariés;Voyageurs / touristes en Albanie et au Kosovo;Expatriés partant vivre en Albanie ou au Kosovo;Professionnels (santé, social, police, justice, interprètes…);Étudiants / passionnés de langues rares;Personnes d'origine albanaise qui veulent apprendre à lire et écrire
+r: Quel est LE public prioritaire pour la première version ? | Diaspora adulte;Enfants de la diaspora (via les parents);Couples mixtes;Voyageurs;Autre
+c: Tranches d'âge visées | Moins de 8 ans;8-12 ans;13-17 ans;18-25 ans;26-40 ans;41-60 ans;Plus de 60 ans
+c: Pays francophones visés | France;Belgique;Suisse romande;Québec / Canada;Luxembourg;Afrique francophone;Tous
+l: Décrivez une personne typique qui utiliserait l'application (prénom, âge, situation, pourquoi elle veut apprendre, ce qui la bloque).
+l: Décrivez une deuxième personne typique, très différente de la première.
+l: Pourquoi ces personnes veulent-elles apprendre ? (parler aux grands-parents, mariage, vacances, racines, travail, fierté…)
+l: Qu'est-ce qui les a empêchées d'apprendre jusqu'ici ?
+r: Combien de temps par jour pensez-vous qu'elles accepteront de consacrer ? | 5 minutes;10-15 minutes;30 minutes (une leçon Pimsleur);Plus
+c: Quand et où utilisent-elles l'application ? | Dans les transports;En voiture (mains libres);En marchant / au sport;Le soir au calme;Pendant la pause;En famille
+l: Connaissez-vous des personnes de ce public prêtes à tester l'application ? Combien, et comment les joindre ?
+
+## La langue et les dialectes | Le cœur du sujet : quel albanais enseigner.
+r: Quelle langue de base enseigner ? | Albanais standard (basé sur le tosque);Guègue (kosovar / nord);Les deux en parallèle;Le standard avec les variantes guègues signalées
+c: Quelles variantes faut-il au moins signaler ou proposer ? | Guègue du Kosovo;Guègue du nord de l'Albanie;Tosque du sud;Albanais de Macédoine du Nord;Albanais du Monténégro;Arbëresh (Italie);Arvanitika (Grèce);Çam
+r: L'utilisateur doit-il pouvoir choisir son dialecte au début ? | Oui, c'est indispensable;Oui, plus tard;Non, un seul albanais;Je ne sais pas
+l: Exemples de mots ou phrases qui diffèrent beaucoup selon les régions et qu'il faut absolument enseigner dans les deux versions
+r: Registre de langue | Langue soignée;Langue parlée du quotidien;Les deux, en indiquant la différence
+s: Faut-il enseigner l'argot, les expressions familières et les mots de la diaspora ? | Non;Beaucoup
+l: Faut-il enseigner les mots empruntés (turc, italien, français, anglais) que les gens utilisent vraiment, ou les mots albanais « purs » ?
+r: Quelle place pour l'écrit ? | Audio uniquement, comme Pimsleur;Audio d'abord, écrit ensuite;Audio et écrit à égalité
+s: Importance de la prononciation exacte (ë, ç, xh, gj, ll, rr…) | Secondaire;Prioritaire
+s: Importance de la grammaire expliquée (cas, articles postposés, verbes) | Le moins possible;Explications détaillées
+r: Faut-il des explications de grammaire en français ? | Jamais;Courtes, en option;Oui, à chaque leçon
+l: Quelles difficultés spécifiques des francophones avec l'albanais connaissez-vous ? (sons, faux amis, genre, ordre des mots…)
+t: Avez-vous une référence de grammaire ou un dictionnaire de confiance ?
+
+## Niveaux et objectifs | Jusqu'où l'application doit emmener l'utilisateur.
+r: Niveau final visé par l'application complète | A1 (survie);A2 (conversations simples);B1 (autonome);B2 (aisance);C1 et plus
+r: Niveau visé pour la première version | Quelques leçons d'essai;A1 complet;A1 + A2;Plus
+r: Combien de leçons par niveau ? | 10;20;30 (comme Pimsleur);Plus;Je ne sais pas
+r: Durée d'une leçon | 5-10 minutes;15 minutes;20 minutes;30 minutes (format Pimsleur);Au choix de l'utilisateur
+c: Un test de niveau au début ? | Oui, test de niveau;Oui, questions sur les objectifs;Choix libre du point de départ;Non, tout le monde commence au début
+c: Faut-il une certification ou un diplôme à la fin ? | Certificat de l'application;Préparation à un examen officiel;Badge partageable;Non
+l: Qu'est-ce que l'utilisateur doit savoir faire concrètement après 1 semaine ? 1 mois ? 6 mois ?
+
+## Les cours et les thèmes | Cochez tout ce qui doit exister un jour, puis indiquez les priorités.
+c: Bases | Salutations et politesse;Se présenter;Chiffres;Heures et dates;Jours, mois, saisons;Couleurs;Alphabet et prononciation;Questions essentielles (qui, quoi, où…);Comprendre et se faire comprendre (« je ne comprends pas »…)
+c: Famille et relations | Membres de la famille (très riche en albanais);Belle-famille;Présenter son conjoint;Parler aux grands-parents;Parler aux enfants;Amour et sentiments;Amitié
+c: Vie quotidienne | Maison;Cuisine et recettes;Repas en famille;Courses et marché;Argent et prix;Vêtements;Corps et santé;Médecin et pharmacie;Météo;Loisirs;Sport;Musique;Téléphone et réseaux sociaux
+c: Voyages et déplacements | Aéroport et douane;Transports;Hôtel et location;Demander son chemin;Restaurant et café;Plage et montagne;Urgences;Location de voiture;Station-service
+c: Culture et traditions | Mariage albanais;Fêtes religieuses et nationales;Hospitalité (mikpritja);Besa (parole donnée);Café et rakia;Kanun (pour comprendre);Histoire (Skanderbeg…);Musique (polyphonie, tallava…);Danse;Proverbes;Contes et légendes;Cuisine régionale;Football et sport
+c: Moments de la vie | Naissance;Anniversaire;Fiançailles et mariage;Condoléances et deuil;Visite chez quelqu'un;Recevoir des invités;Félicitations et vœux
+c: Monde du travail et pratique | Travail et métiers;Entretien;Administration (papiers, mairie);Banque;Immobilier et terrain;Construire une maison au pays;Commerce
+c: Formats spéciaux | Conversations de la vraie vie;Dialogues de famille en vacances au pays;Chansons;Lecture d'histoires;Lire la presse;Regarder des séries / vidéos;Jeux de rôle;Gros mots (à connaître, pas à dire)
+l: Classez vos 10 thèmes les plus prioritaires, dans l'ordre
+l: Y a-t-il des thèmes à éviter ou à traiter avec précaution (religion, politique, Kosovo/Serbie, Grèce, Kanun, vendetta…) ? Comment ?
+l: Proposez des situations concrètes qui méritent leur propre leçon (ex. « le premier repas chez la belle-famille », « l'arrivée à l'aéroport de Pristina »)
+l: Quelles phrases tout le monde DOIT savoir dire dès la première semaine ?
+
+## La méthode audio (Pimsleur) | Le principe : écouter, anticiper la réponse, parler à voix haute, réviser au bon moment.
+s: Connaissez-vous bien la méthode Pimsleur ? | Pas du tout;Parfaitement
+s: Fidélité à la méthode Pimsleur | Très libre;Strictement fidèle
+c: Éléments à garder | Anticipation (on vous pose la question, vous répondez avant la voix);Construction des mots à partir de la fin (backward buildup);Rappels espacés (revoir un mot après 1 jour, 5 jours…);Peu de vocabulaire mais très solide;Pas d'écrit au début;Un narrateur qui guide;Dialogue en début de leçon
+r: Le narrateur | Une voix française qui guide;Le narrateur parle de plus en plus albanais au fil des niveaux;Pas de narrateur, uniquement des icônes;Je ne sais pas
+s: Pause laissée pour répondre | Courte (exigeant);Longue (confortable)
+c: L'utilisateur doit-il pouvoir | Ralentir la voix;Répéter une phrase;Sauter une partie;Voir le texte en option;Écouter en arrière-plan écran éteint;Télécharger pour écouter hors ligne;Utiliser en voiture (CarPlay / Android Auto)
+r: Le micro doit-il vérifier ce que dit l'utilisateur ? | Oui, avec une note de prononciation;Oui, mais sans bloquer;Non, on parle juste à voix haute;Au choix
+l: Commentaires sur le prototype de la leçon 1 (rythme, durée, difficulté, ce qui marche, ce qui ne marche pas)
+
+## Les exercices (style Duolingo) | Les activités écrites et ludiques en complément de l'audio.
+c: Types d'exercices souhaités | Choisir la bonne traduction;Remettre les mots dans l'ordre;Écouter et écrire (dictée);Associer des paires;Répéter au micro;Compléter la phrase;Choisir l'image;Conversation simulée (chat);Histoires interactives;Vrai / faux sur un dialogue;Mini-jeux de vitesse;Flashcards;Traduire librement;Exercices de conjugaison;Exercices sur les articles et les cas
+r: Proportion audio / exercices écrits | 100 % audio;Surtout audio;Moitié-moitié;Surtout exercices
+r: Ordre | Audio puis exercices;Exercices puis audio;Mélangés;Au choix
+s: Tolérance aux fautes d'orthographe (ë/e, ç/c) | Très tolérant;Très strict
+r: Les erreurs | Correction immédiate expliquée;Correction à la fin;Les mots ratés reviennent plus tard;Les trois
+l: Un exercice que vous adorez dans une autre application et que vous aimeriez retrouver
+
+## La motivation et le jeu | Ce qui donne envie de revenir chaque jour.
+c: Éléments de jeu souhaités | Série de jours (streak);Points d'expérience (XP);Niveaux;Ligues et classements;Badges / trophées;Vies / cœurs;Monnaie virtuelle;Objectifs quotidiens;Défis entre amis;Coffres / récompenses surprise;Mascotte;Collection (cartes, objets culturels);Carte de l'Albanie à débloquer;Histoire qui avance avec la progression
+s: Niveau de gamification | Sobre et sérieux;Très ludique
+r: Faut-il une mascotte ? | Oui;Non;Peut-être
+t: Si oui, laquelle ? (aigle, chèvre, lynx des Balkans, grand-mère « nëna », personnage en costume…)
+r: Les vies (on perd en cas d'erreur) | Oui, comme Duolingo;Non, c'est frustrant;Uniquement en mode défi
+l: Idée de récompenses culturelles (débloquer une recette, une chanson, une ville, un proverbe…)
+r: Ton des notifications | Gentil et encourageant;Drôle et insistant (comme Duolingo);Familial, à la manière d'une mère albanaise;Minimum de notifications
+l: Écrivez 3 exemples de notifications que vous aimeriez recevoir
+
+## Voix et audio | Les voix sont l'âme d'une méthode audio.
+r: Les voix albanaises | Vraies personnes enregistrées en studio;Voix de synthèse (IA) de qualité;Mélange : vraies voix pour les leçons, IA pour le reste;Je ne sais pas
+c: Quelles voix faut-il entendre ? | Homme;Femme;Enfant;Personne âgée;Accent du Kosovo;Accent de Tirana;Accent du sud
+l: Connaissez-vous des personnes qui pourraient prêter leur voix (comédiens, animateurs, profs, famille) ?
+r: La voix française du narrateur | Une vraie personne;IA;Vous-même;Je ne sais pas
+t: Quel style de narrateur ? (chaleureux, dynamique, posé, humoristique…)
+c: Musique et sons | Petite musique d'ambiance albanaise;Jingle de début de leçon;Sons de réussite / d'échec;Aucune musique
+s: Qualité attendue des voix (sachant que le studio coûte cher) | Correcte suffit;Qualité professionnelle
+
+## Contenu culturel | Ce qui fait la différence avec une appli de langue générique.
+c: Contenus culturels à intégrer | Mot du quotidien;Proverbe de la semaine;Recettes;Villes et régions;Personnalités;Histoire;Musique et chansons;Costumes (xhubleta, plis…);Architecture (Berat, Gjirokastër…);Fêtes et calendrier;Anecdotes;Prénoms albanais et leur sens;Poésie (Naim Frashëri, Migjeni…);Cinéma et séries
+l: Qui produit et vérifie ces contenus ? Y a-t-il un historien, un linguiste, un enseignant dans votre entourage ?
+r: Équilibre des régions et pays | Albanie surtout;Kosovo surtout;Tous les territoires albanophones à égalité;Selon le dialecte choisi
+s: Place de la religion | Absente;Présentée de manière culturelle et neutre
+l: Comment parler de sujets sensibles (guerre du Kosovo, émigration, communisme, Kanun) ? Faut-il en parler ?
+l: Quels clichés sur les Albanais l'application doit-elle combattre ou éviter ?
+l: Quels sont les 5 éléments de culture albanaise que tout apprenant devrait découvrir ?
+
+## Instagram et le mot du quotidien | Le lien avec le compte Instagram qui inspire la direction artistique.
+t: Le compte Instagram de référence (lien ou nom)
+r: Le compte est-il à vous ? | Oui;Non, à quelqu'un que je connais;Non, c'est juste une inspiration
+r: L'application et le compte doivent-ils | Porter le même nom et la même marque;Être liés mais distincts;Être indépendants
+c: Fonctions de la carte « Mot du quotidien » | Mot + traduction;Prononciation audio;Exemple dans une phrase;Origine du mot;Illustration;Partage en story Instagram;Widget sur l'écran d'accueil;Notification quotidienne
+l: Comment l'application et Instagram s'alimentent-ils mutuellement ? (contenus repris, concours, lives…)
+
+## Nom, marque et direction artistique | L'identité visuelle et le ton.
+c: Ambiance visuelle souhaitée | Crème et encre (comme le prototype);Rouge et noir du drapeau;Motifs brodés traditionnels;Moderne et minimaliste;Coloré et joyeux comme Duolingo;Illustrations dessinées à la main;Photos réelles d'Albanie;Mode sombre
+s: Le prototype actuel correspond-il à ce que vous imaginiez visuellement ? | Pas du tout;Exactement
+l: Ce que vous changeriez dans le design du prototype
+r: Typographie | Élégante avec empattements (serif);Moderne sans empattements;Manuscrite;Mélange;Je laisse faire
+r: Tutoiement ou vouvoiement de l'utilisateur | Tutoiement;Vouvoiement;Je ne sais pas
+l: Décrivez le ton de l'application comme si c'était une personne
+t: Avez-vous déjà un logo, une charte graphique, des couleurs ?
+l: Applications, marques ou sites dont vous aimez le style (liens bienvenus)
+r: Faut-il déposer la marque ? | Oui, dès maintenant;Plus tard;Non;Je ne sais pas
+r: Le nom de domaine | Déjà acheté;À acheter;Je ne sais pas
+
+## L'expérience dans l'application | Le parcours de l'utilisateur, du téléchargement à l'habitude.
+l: Que doit vivre l'utilisateur dans ses 2 premières minutes ?
+r: Créer un compte | Obligatoire dès le début;Après la première leçon;Facultatif;Pas de compte
+c: Connexion par | E-mail;Google;Apple;Facebook;Numéro de téléphone
+c: Que demander au démarrage ? | Le prénom;Le dialecte;L'objectif;Le niveau;Le temps disponible par jour;L'origine familiale;Rien
+c: Écrans principaux | Accueil avec le chemin de leçons;Révisions;Dictionnaire / lexique;Profil et statistiques;Culture;Communauté;Boutique;Réglages
+l: Comment imaginez-vous l'écran d'accueil ?
+c: Interface en quelles langues ? | Français uniquement;Aussi en anglais;Aussi en allemand / italien (autres diasporas);Aussi en albanais
+r: Rappels et notifications | Une par jour;Plusieurs par jour;Au choix de l'utilisateur;Aucune
+
+## Fonctionnalités | Cochez ce que vous imaginez, même si c'est pour plus tard.
+c: Indispensables | Leçons audio;Exercices;Rappels espacés;Suivi de progression;Hors ligne;Mot du quotidien
+c: Idées supplémentaires | Dictionnaire français-albanais;Clavier avec ë et ç;Lexique personnel des mots appris;Conjugueur;Conversation avec une IA qui parle albanais;Correction de prononciation par IA;Traduction d'une photo (menu, panneau);Phrasier de voyage;Mode « vacances au pays » en accéléré;Cours en direct avec des profs;Correction par des natifs;Mode famille / plusieurs profils;Widget écran d'accueil;Montre connectée;Mode voiture;Podcasts;Vidéos;Histoires audio;Karaoké de chansons;Arbre généalogique / vocabulaire familial personnalisé
+l: La fonctionnalité dont vous rêvez et qu'aucune application n'a
+l: Quelles 3 fonctionnalités sont indispensables pour la toute première version ?
+s: Place de l'intelligence artificielle | Aucune;Centrale
+
+## Enfants et familles | Un public particulier qui demande des choix particuliers.
+r: Faut-il une version enfants ? | Oui, dès le début;Oui, plus tard;Non;Une seule application avec un mode enfant
+c: Âge des enfants visés | 3-5 ans;6-8 ans;9-12 ans;Ados
+c: Contenus enfants | Comptines;Dessins animés;Jeux;Histoires du soir;Alphabet illustré;Écriture
+c: Fonctions parents | Suivre la progression des enfants;Apprendre ensemble;Contrôle du temps d'écran;Profils multiples
+l: Comment impliquer les grands-parents (enregistrer leur voix, envoyer des messages, défis familiaux…) ?
+
+## Communauté | Apprendre avec les autres.
+c: Fonctions sociales | Ajouter des amis;Classements;Défis entre amis;Forum / questions;Groupe WhatsApp, Discord ou Telegram;Rencontres d'échange linguistique;Événements en vrai;Partage de progression sur les réseaux
+s: Importance de la communauté | Accessoire;Essentielle
+r: Mise en relation avec des natifs (correspondants, tandem) | Oui;Plus tard;Non
+l: Associations, écoles albanaises, mosquées, églises, centres culturels avec lesquels travailler ?
+l: Comment modérer la communauté (messages haineux, nationalismes, politique) ?
+
+## Plateformes et technique | Où et comment l'application fonctionne.
+c: Plateformes | iPhone;Android;Site web;Tablette;Ordinateur;Montre;Assistant vocal (Alexa…)
+r: Par quoi commencer ? | iPhone et Android en même temps;iPhone d'abord;Android d'abord;Web d'abord (comme le prototype)
+s: Importance du mode hors ligne | Inutile;Indispensable
+r: Qui développe ? | Claude, avec vous;Un développeur de votre entourage;Une agence;Un freelance;Je ne sais pas
+t: Avez-vous déjà des comptes Apple Developer / Google Play / un hébergement ?
+l: Contraintes techniques connues (téléphones anciens, petits forfaits, pays avec connexion faible…)
+
+## Accessibilité
+c: À prévoir | Taille de texte réglable;Mode sombre;Daltonisme;Malvoyants (lecteur d'écran);Malentendants (sous-titres);Dyslexie (police adaptée);Seniors (gros boutons, simplicité)
+l: Autres besoins particuliers de votre public
+
+## Modèle économique | Comment l'application vit financièrement.
+r: L'application est | Entièrement gratuite;Gratuite avec abonnement premium (freemium);Payante à l'achat;Gratuite grâce à des dons ou subventions;Je ne sais pas
+c: Ce qui reste gratuit | Premières leçons;Mot du quotidien;Un niveau entier;Tout avec publicités;Tout
+c: Ce qui est payant | Leçons après les premières;Hors ligne;Pas de publicité;Vies illimitées;Conversation IA;Cours avec profs;Contenus culturels
+r: Prix d'un abonnement mensuel | Moins de 5 €;5-10 €;10-15 €;Plus de 15 €;Je ne sais pas
+c: Autres formules | Abonnement annuel;Accès à vie;Achat par niveau;Offre famille;Carte cadeau (mariage, anniversaire);Tarif réduit étudiants
+r: Publicités | Oui;Uniquement pour les gratuits;Jamais
+l: Autres sources de revenus (livres, produits dérivés, cours, voyages linguistiques, entreprises, subventions…)
+l: Combien d'utilisateurs payants faudrait-il pour que le projet soit une réussite à vos yeux ?
+
+## Lancement et marketing | Faire connaître l'application.
+c: Canaux | Instagram;TikTok;YouTube;Facebook (groupes de diaspora);Snapchat;Influenceurs albanais francophones;Associations;Bouche-à-oreille;Publicité payante;Presse albanaise / kosovare;Mariages et événements;Fêtes nationales (28 novembre, 17 février)
+l: Influenceurs, artistes ou personnalités albanaises qui pourraient soutenir le projet
+r: Date ou événement de lancement idéal | Été (départs en vacances au pays);28 novembre (fête nationale albanaise);17 février (indépendance du Kosovo);Dès que c'est prêt;Autre
+r: Version test avant le lancement public | Oui, avec un petit groupe;Oui, en accès anticipé payant;Non
+t: Combien de testeurs pourriez-vous réunir ?
+l: Un slogan, une phrase d'accroche ?
+
+## Partenaires | Les alliés possibles.
+c: Partenaires envisagés | Ambassades / consulats d'Albanie ou du Kosovo;Ministère de la diaspora;Universités (INALCO…);Écoles albanaises du dimanche;Associations culturelles;Compagnies aériennes / agences de voyage;Médias albanais;Éditeurs de manuels;Linguistes
+l: Avez-vous déjà des contacts dans ces structures ? Lesquels ?
+r: Faut-il demander des subventions (Kosovo, Albanie, France, UE) ? | Oui;Peut-être;Non
+
+## Équipe et organisation | Qui fait quoi, qui décide.
+c: Qui est déjà impliqué ? | Seulement moi;Un ami ou associé;Un enseignant;Un développeur;Un designer;Des locuteurs natifs
+l: Quelles compétences manquent ?
+r: Qui a le dernier mot sur le contenu linguistique ? | Moi;Un professeur ou linguiste;Un comité;Je ne sais pas
+r: Structure juridique envisagée | Aucune pour l'instant;Auto-entreprise;Société (SAS…);Association;Je ne sais pas
+l: Comment voyez-vous le partage de la propriété et des bénéfices entre les participants ?
+r: Comment souhaitez-vous suivre l'avancement ? | Point chaque semaine;Point chaque mois;Quand il y a quelque chose à voir;Accès permanent aux versions de test
+
+## Budget | Pour dimensionner ce qui est réaliste.
+r: Budget de départ disponible | 0 €;Moins de 1 000 €;1 000 - 5 000 €;5 000 - 20 000 €;Plus de 20 000 €;Je ne sais pas
+c: Où dépenser en priorité ? | Voix en studio;Développement;Design;Contenu pédagogique;Marketing;Juridique;Serveurs
+r: Recherche d'investisseurs | Oui;Plus tard;Non
+r: Financement participatif (crowdfunding) | Oui, la diaspora soutiendrait;Peut-être;Non
+
+## Calendrier et priorités | Ce qu'on fait d'abord.
+r: Quand voulez-vous une première version utilisable ? | Moins d'1 mois;1-3 mois;3-6 mois;Plus de 6 mois;Pas de pression
+l: Contenu de la première version publique (nombre de leçons, fonctions)
+l: Ce qui peut attendre la version 2, 3…
+s: Plutôt sortir vite et améliorer, ou sortir tard mais parfait ? | Vite et imparfait;Tard et parfait
+l: Échéances importantes à connaître (événements, vacances, salon…)
+
+## Juridique, données et droits | Les points à ne pas oublier.
+l: Utilisez-vous des contenus existants (manuels, chansons, photos, vidéos) ? Lesquels, et avec quels droits ?
+r: Les voix et contenus produits appartiendront à | Vous;La société / association;Les créateurs;À définir
+r: Données des utilisateurs | Le minimum possible;Ce qu'il faut pour personnaliser;Je ne sais pas
+c: Pour les enfants | Consentement parental;Pas de pub;Pas de chat avec inconnus;Pas d'achat sans parent
+r: Hébergement des données | En Europe obligatoirement;Peu importe;Je ne sais pas
+l: Autres contraintes ou inquiétudes juridiques
+
+## Mesure du succès | Comment saurons-nous que ça marche ?
+c: Indicateurs les plus importants | Nombre de téléchargements;Utilisateurs actifs chaque jour;Personnes qui reviennent après 1 mois;Leçons terminées;Abonnés payants;Note sur les stores;Témoignages (« j'ai parlé à ma grand-mère »)
+l: Objectifs chiffrés à 6 mois et à 1 an
+l: Quelle phrase aimeriez-vous lire dans un avis 5 étoiles ?
+r: Recueillir les avis des utilisateurs | Questionnaire dans l'application;Entretiens;Groupe de testeurs;Tout
+
+## Le prototype | Après avoir essayé https://abdelrazak-hub.github.io/Zeri/
+r: Avez-vous essayé le prototype ? | Oui, en entier;En partie;Pas encore
+s: Impression générale | Déçu·e;Enthousiaste
+s: Difficulté de la leçon 1 | Trop facile;Trop difficile
+s: Qualité des voix | Mauvaise;Excellente
+l: Ce qui vous a plu
+l: Ce qui vous a déplu ou semblé faux (erreurs d'albanais, traductions, prononciation)
+l: Ce qui manque
+
+## Risques et dernier mot | Pour ne rien oublier.
+l: Selon vous, quels sont les plus grands risques du projet ?
+l: Qu'est-ce qui pourrait vous faire abandonner ?
+l: Quelle question auriez-vous aimé qu'on vous pose ?
+l: Tout ce que vous voulez ajouter : idées, rêves, liens, contacts, images à envoyer…
+</script>
+<script>
+const KEY='zeri-questionnaire-v1';
+const RAW=document.getElementById('questions').textContent;
+// --- parse ---
+const S=[];
+RAW.split('\n').forEach(line=>{
+  line=line.trim(); if(!line) return;
+  if(line.startsWith('## ')){const [t,d]=line.slice(3).split(' | ');S.push({t:t.trim(),d:(d||'').trim(),q:[]});return}
+  const m=line.match(/^([trcsl]):\s*(.*)$/); if(!m) return;
+  const [label,extra]=m[2].split(' | ');
+  S.at(-1).q.push({k:m[1],label:label.trim(),opts:extra?extra.split(';').map(s=>s.trim()):[]});
+});
+let n=0;S.forEach((s,i)=>s.q.forEach((q,j)=>{q.id='s'+i+'q'+j;q.n=++n}));
+const TOTAL=n;
+// --- state ---
+let A={};try{A=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+let page=+(location.hash.slice(1)||-1);if(isNaN(page))page=-1;
+const save=()=>{A._updated=new Date().toISOString();localStorage.setItem(KEY,JSON.stringify(A));const el=document.getElementById('saved');if(el){el.textContent='Enregistré sur cet appareil ✓';clearTimeout(save.t);save.t=setTimeout(()=>el.textContent='',1500)}progress()};
+const filled=q=>{const v=A[q.id];if(!v)return false;if(Array.isArray(v.c)&&v.c.length)return true;return !!((v.v&&String(v.v).trim())||(v.o&&v.o.trim()))};
+const secCount=s=>s.q.filter(filled).length;
+function progress(){const c=S.reduce((a,s)=>a+secCount(s),0);document.getElementById('bar').style.width=(100*c/TOTAL)+'%';document.getElementById('pct').textContent=c+' / '+TOTAL;renderToc()}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// --- render ---
+function qHTML(q){
+  const v=A[q.id]||{};const head=`<span class="num">${q.n}.</span>${esc(q.label)}`;
+  if(q.k==='t')return `<div class="card q"><label class="ql" for="${q.id}">${head}</label><input type="text" id="${q.id}" data-id="${q.id}" data-f="v" value="${esc(v.v||'')}"></div>`;
+  if(q.k==='l')return `<div class="card q"><label class="ql" for="${q.id}">${head}</label><textarea id="${q.id}" data-id="${q.id}" data-f="v" rows="4">${esc(v.v||'')}</textarea></div>`;
+  if(q.k==='s'){const [lo,hi]=q.opts;return `<fieldset class="card q"><legend>${head}</legend><div class="scale"><small>${esc(lo||'')}</small><div class="opts">${[1,2,3,4,5].map(i=>`<label class="opt radio"><input type="radio" name="${q.id}" value="${i}" data-id="${q.id}" data-f="v" ${v.v==i?'checked':''}><span>${i}</span></label>`).join('')}</div><small>${esc(hi||'')}</small></div><input class="other" type="text" placeholder="Commentaire (facultatif)" data-id="${q.id}" data-f="o" value="${esc(v.o||'')}"></fieldset>`}
+  const multi=q.k==='c';
+  return `<fieldset class="card q"><legend>${head}${multi?' <span class="note">(plusieurs choix possibles)</span>':''}</legend><div class="opts">${q.opts.map(o=>`<label class="opt ${multi?'':'radio'}"><input type="${multi?'checkbox':'radio'}" name="${q.id}" value="${esc(o)}" data-id="${q.id}" data-f="${multi?'c':'v'}" ${(multi?(v.c||[]).includes(o):v.v===o)?'checked':''}><span>${esc(o)}</span></label>`).join('')}</div><input class="other" type="text" placeholder="${multi?'Autre, précisions…':'Autre réponse, précisions…'}" data-id="${q.id}" data-f="o" value="${esc(v.o||'')}"></fieldset>`;
+}
+function render(){
+  const m=document.getElementById('main');
+  if(page<0){m.innerHTML=intro()}
+  else if(page>=S.length){m.innerHTML=finish()}
+  else{const s=S[page];m.innerHTML=`<div class="kicker">Partie ${page+1} sur ${S.length}</div><h2>${esc(s.t)}</h2>${s.d?`<p class="lead">${esc(s.d)}</p>`:''}${s.q.map(qHTML).join('')}
+  <div class="nav"><button class="btn ghost" data-go="${page-1}">← Précédent</button><button class="btn red" data-go="${page+1}">${page===S.length-1?'Terminer →':'Suivant →'}</button></div><div class="saved" id="saved"></div>`}
+  window.scrollTo(0,0);progress();
+}
+function intro(){const started=Object.keys(A).length>1;return `<div class="kicker">Questionnaire</div><h1>Imaginons ensemble l'application pour apprendre l'albanais</h1>
+<p class="lead">Zëri (« la voix ») est un projet d'application pour apprendre l'albanais depuis le français : une méthode audio inspirée de Pimsleur, avec le côté ludique de Duolingo et la culture albanaise au cœur. Ce questionnaire sert à comprendre votre vision dans ses moindres détails, pour construire la meilleure application possible.</p>
+<div class="card"><p style="margin-top:0"><b>${TOTAL} questions en ${S.length} parties.</b> Rien n'est obligatoire : sautez ce qui ne vous parle pas, et ajoutez vos précisions dans les champs « Autre ». Chaque choix peut être nuancé.</p>
+<p>Vos réponses sont <b>enregistrées automatiquement sur cet appareil</b> : vous pouvez fermer la page et revenir plus tard, en plusieurs fois.</p>
+<p style="margin-bottom:0">À la fin, un bouton vous permet d'<b>envoyer vos réponses</b> (partage, e-mail ou fichier).</p></div>
+<p class="note">Avant de commencer, vous pouvez essayer le prototype : <a href="./" target="_blank" rel="noopener">abdelrazak-hub.github.io/Zeri</a></p>
+<div class="nav"><span></span><button class="btn red" data-go="${started?firstOpen():0}">${started?'Reprendre →':'Commencer →'}</button></div>`}
+function firstOpen(){const i=S.findIndex(s=>secCount(s)<s.q.length);return i<0?S.length:i}
+function finish(){const c=S.reduce((a,s)=>a+secCount(s),0);return `<div class="kicker">Dernière étape</div><h2>Merci, vraiment.</h2>
+<p class="lead">Vous avez répondu à <b>${c} questions sur ${TOTAL}</b>. Envoyez maintenant vos réponses à la personne qui vous a transmis ce questionnaire. Choisissez la manière la plus simple pour vous.</p>
+<div class="grid noprint">
+<button class="btn red" id="share">Partager (WhatsApp, Messenger…)</button>
+<button class="btn" id="mail">Envoyer par e-mail</button>
+<button class="btn" id="dl">Télécharger le fichier</button>
+<button class="btn ghost" id="copy">Copier le texte</button>
+<button class="btn ghost" id="print">Imprimer / PDF</button>
+</div><div class="saved" id="saved"></div>
+<p class="note noprint">Conseil : « Partager » ou « Télécharger » envoient la totalité des réponses. L'e-mail ouvre votre messagerie avec le texte prérempli ; s'il est coupé, joignez le fichier téléchargé.</p>
+<div class="stitch"></div><h2 style="font-size:28px">Vos réponses</h2><div id="recap">${recapHTML()}</div>
+<div class="nav noprint"><button class="btn ghost" data-go="${S.length-1}">← Revenir aux questions</button><button class="btn ghost" id="reset">Tout effacer</button></div>
+<p class="note noprint">Vous avez reçu un fichier de réponses (.json) ? <label style="text-decoration:underline;cursor:pointer">Ouvrir un fichier<input type="file" id="imp" accept=".json,application/json" hidden></label></p>`}
+function ans(q){const v=A[q.id]||{};const parts=[];if(q.k==='c'&&v.c&&v.c.length)parts.push(v.c.join(', '));if(q.k==='s'&&v.v)parts.push(v.v+'/5 ('+q.opts[0]+' → '+q.opts[1]+')');else if(q.k!=='c'&&v.v)parts.push(v.v);if(v.o&&v.o.trim())parts.push((q.k==='t'||q.k==='l'?'':'Précision : ')+v.o.trim());return parts.join(' — ')}
+function recapHTML(){return S.map(s=>{const qs=s.q.filter(filled);if(!qs.length)return '';return `<div class="card"><b class="serif" style="font-size:22px">${esc(s.t)}</b>${qs.map(q=>`<p style="margin:10px 0 0"><span class="note">${q.n}. ${esc(q.label)}</span><br>${esc(ans(q)).replace(/\n/g,'<br>')}</p>`).join('')}</div>`}).join('')||'<p class="note">Aucune réponse pour l\'instant.</p>'}
+function asText(){const who=(A.s0q0&&A.s0q0.v)||'';let t=`QUESTIONNAIRE ZËRI — réponses${who?' de '+who:''}\n${new Date().toLocaleString('fr-FR')}\n`;S.forEach(s=>{const qs=s.q.filter(filled);if(!qs.length)return;t+=`\n=== ${s.t.toUpperCase()} ===\n`;qs.forEach(q=>t+=`\n${q.n}. ${q.label}\n→ ${ans(q)}\n`)});return t}
+function fileName(ext){const who=((A.s0q0&&A.s0q0.v)||'reponses').normalize('NFD').replace(/[^\w]+/g,'-').replace(/^-|-$/g,'').toLowerCase();return `zeri-questionnaire-${who}.${ext}`}
+function download(name,data,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove()}
+function flash(msg){const el=document.getElementById('saved');if(el)el.textContent=msg}
+function renderToc(){document.getElementById('toc').innerHTML=[`<li><button data-go="-1" class="${page<0?'cur':''}">Accueil</button></li>`].concat(S.map((s,i)=>{const c=secCount(s);return `<li class="${c===s.q.length?'done':''}"><button data-go="${i}" class="${i===page?'cur':''}"><span>${i+1}. ${esc(s.t)}</span><span class="cnt">${c}/${s.q.length}</span></button></li>`}),[`<li><button data-go="${S.length}" class="${page>=S.length?'cur':''}"><b>Envoyer mes réponses</b></button></li>`]).join('')}
+function go(p){page=Math.max(-1,Math.min(S.length,p));history.replaceState(null,'','#'+page);closeMenu();render()}
+function openMenu(){const m=document.getElementById('menu');m.classList.add('open');m.setAttribute('aria-hidden','false')}
+function closeMenu(){const m=document.getElementById('menu');m.classList.remove('open');m.setAttribute('aria-hidden','true')}
+// --- events ---
+document.addEventListener('input',e=>{const el=e.target,id=el.dataset.id;if(!id)return;const f=el.dataset.f;A[id]=A[id]||{};
+  if(f==='c'){A[id].c=[...document.querySelectorAll(`input[name="${id}"]:checked`)].map(x=>x.value)}else A[id][f]=el.value;save()});
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-go]');if(b){e.preventDefault();go(+b.dataset.go);return}
+  const id=e.target.id;
+  if(id==='menuBtn')openMenu();else if(id==='closeMenu'||id==='menu')closeMenu();else if(id==='home'){e.preventDefault();go(-1)}
+  else if(id==='dl'){download(fileName('txt'),asText(),'text/plain;charset=utf-8');download(fileName('json'),JSON.stringify(A,null,1),'application/json');flash('Fichiers téléchargés ✓')}
+  else if(id==='copy'){try{await navigator.clipboard.writeText(asText());flash('Texte copié ✓ Collez-le dans un message.')}catch(err){flash('Copie impossible, utilisez « Télécharger ».')}}
+  else if(id==='print')window.print();
+  else if(id==='mail'){const to=new URLSearchParams(location.search).get('retour')||'';let body=asText();if(body.length>1800)body=body.slice(0,1800)+'\n\n[… suite dans le fichier joint]';location.href=`mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent('Questionnaire Zëri : mes réponses')}&body=${encodeURIComponent(body)}`}
+  else if(id==='share'){const txt=asText();const file=new File([txt],fileName('txt'),{type:'text/plain'});
+    try{if(navigator.canShare&&navigator.canShare({files:[file]}))await navigator.share({files:[file],title:'Questionnaire Zëri',text:'Mes réponses au questionnaire Zëri'});else if(navigator.share)await navigator.share({title:'Questionnaire Zëri',text:txt});else{download(fileName('txt'),txt,'text/plain;charset=utf-8');flash('Partage non disponible ici : fichier téléchargé, joignez-le à un message.')}}catch(err){}}
+  else if(id==='reset'){if(confirm('Effacer toutes vos réponses sur cet appareil ?')){A={};localStorage.removeItem(KEY);go(-1)}}
+});
+document.addEventListener('change',async e=>{if(e.target.id!=='imp')return;const f=e.target.files[0];if(!f)return;try{A=JSON.parse(await f.text());save();render();flash('Réponses chargées ✓')}catch(err){flash('Fichier illisible')}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
+render();
+</script>
+</body>
+</html>
